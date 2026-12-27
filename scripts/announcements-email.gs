@@ -92,7 +92,7 @@ function message_(feed, a) {
   const title = `${feed.course.split(",")[0]} announcement`; // "COGS 177 announcement"
   return {
     name: CONFIG.senderName,
-    subject: title,
+    subject: `${title}, ${a.when.split(" at ")[0]}`, // "COGS 177 announcement, Tue Jan 5"
     body: `${title}, ${a.when}\n\n${a.text}\n\nSee it on the course website: ${a.url}\n`,
     htmlBody:
       `<p><strong>${title}</strong>, ${a.when}</p>` +

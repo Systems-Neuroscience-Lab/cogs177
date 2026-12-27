@@ -19,7 +19,7 @@ const CONFIG = {
   feedUrl: "https://kshannon-ucsd.github.io/cogs177/announcements.json",
   rosterSheetId: "PASTE_THE_SHEET_ID_HERE", // the long id in the sheet's URL, between /d/ and /edit
   rosterTab: "email", // the tab in that sheet with the emails, one per row in column A
-  senderName: "COGS 177",
+  senderName: "Kyle Shannon",
   batchSize: 25, // Gmail allows up to 50 recipients on one email
 };
 
@@ -89,15 +89,15 @@ function sendToClass_(feed, a, roster) {
 }
 
 function message_(feed, a) {
-  const course = feed.course.split(",")[0]; // "COGS 177"
+  const title = `${feed.course.split(",")[0]} announcement`; // "COGS 177 announcement"
   return {
     name: CONFIG.senderName,
-    subject: `[${course}] ${shorten_(a.text, 70)}`,
-    body: `${a.text}\n\nPosted ${a.when}. See it on the course website: ${a.url}\n`,
+    subject: title,
+    body: `${title}, ${a.when}\n\n${a.text}\n\nSee it on the course website: ${a.url}\n`,
     htmlBody:
+      `<p><strong>${title}</strong>, ${a.when}</p>` +
       `<p>${a.html}</p>` +
-      `<p style="color:#64748b;font-size:13px">Posted ${a.when}. ` +
-      `<a href="${a.url}">See it on the course website</a>.</p>`,
+      `<p><a href="${a.url}">See it on the course website</a></p>`,
   };
 }
 

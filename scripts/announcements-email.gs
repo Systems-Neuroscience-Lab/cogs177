@@ -2,13 +2,13 @@
  * Emails new course announcements to the class.
  *
  * The course website is the source of truth. This script runs in Kyle's UCSD Google account at
- * script.google.com. Every 15 minutes it reads the site's announcements.json, and it emails each
+ * script.google.com. Every 30 minutes it reads the site's announcements.json, and it emails each
  * announcement it hasn't sent yet to the students in the roster sheet. Nothing here runs on GitHub.
  * The setup steps are in the README, under "Emailing announcements".
  *
  * Run these from the editor by picking one in the toolbar and clicking Run:
  *   setup         Once a term. It asks for permission, marks the announcements already on the site as
- *                 sent so they don't go out, and starts the 15-minute timer.
+ *                 sent so they don't go out, and starts the 30-minute timer.
  *   sendTestToMe  Emails the newest announcement to you only, so you can see what students get.
  *   checkForNew   What the timer runs. It emails any new announcements to the class.
  *   resendNewest  Emails the newest announcement to the class again.
@@ -30,11 +30,11 @@ function setup() {
   const roster = readRoster_();
   markSent_(feed.announcements.map((a) => a.id));
   stop(); // so running setup twice doesn't start two timers
-  ScriptApp.newTrigger("checkForNew").timeBased().everyMinutes(15).create();
+  ScriptApp.newTrigger("checkForNew").timeBased().everyMinutes(30).create();
   Logger.log(
     `Ready. ${feed.announcements.length} announcement(s) already on the site are marked as sent. ` +
       `The roster has ${roster.length} email address(es). New announcements go out within about ` +
-      `15 minutes of the site deploying.`
+      `30 minutes of the site deploying.`
   );
 }
 

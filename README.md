@@ -82,16 +82,16 @@ The rows near the top change often. The rows near the bottom almost never do.
 
 ## Emailing announcements
 
-Each new announcement is emailed to the class from Kyle's UCSD Gmail. A Google Apps Script, `scripts/announcements-email.gs`, runs in that account every 15 minutes. It reads the site's `announcements.json` and emails any announcement it hasn't sent yet to the addresses in a roster sheet. The roster stays in Google Drive and never goes in this public repo. Nothing runs on GitHub.
+Each new announcement is emailed to the class from Kyle's UCSD Gmail. A Google Apps Script, `scripts/announcements-email.gs`, runs in that account every 30 minutes. It reads the site's `announcements.json` and emails any announcement it hasn't sent yet to the addresses in a roster sheet. The roster stays in Google Drive and never goes in this public repo. Nothing runs on GitHub.
 
 Set it up once a term, after the site with `announcements.json` is live:
 
 1. **Make the roster.** Create a Google Sheet in your UCSD Drive with one student email per row in column A. A header row is fine. Copy the sheet's id from its URL, the long part between `/d/` and `/edit`.
 2. **Add the script.** At script.google.com, click **New project** and name it "COGS 177 announcements". Replace everything in `Code.gs` with `scripts/announcements-email.gs`, paste the sheet id into `rosterSheetId`, and save.
-3. **Run setup.** Pick `setup` in the toolbar and click **Run**. Google asks for permission to read the sheet, fetch the site and send email as you. Because the script is your own, it warns that the app isn't verified. Click **Advanced**, then go to the project. Setup marks the announcements already on the site as sent, so they don't go out, and starts the 15-minute timer.
+3. **Run setup.** Pick `setup` in the toolbar and click **Run**. Google asks for permission to read the sheet, fetch the site and send email as you. Because the script is your own, it warns that the app isn't verified. Click **Advanced**, then go to the project. Setup marks the announcements already on the site as sent, so they don't go out, and starts the 30-minute timer.
 4. **Test it.** Run `sendTestToMe` to email the newest announcement to yourself only.
 
-After that, adding an announcement to `announcements.yaml` and pushing to main is all it takes. Students get it within about 15 minutes of the deploy, from your address with each other's addresses hidden. Edit the sheet as students add or drop. `resendNewest` sends the newest announcement again, and `stop` turns the timer off at the end of the term.
+After that, adding an announcement to `announcements.yaml` and pushing to main is all it takes. Students get it within about 30 minutes of the deploy, from your address with each other's addresses hidden. Edit the sheet as students add or drop. `resendNewest` sends the newest announcement again, and `stop` turns the timer off at the end of the term.
 
 ## Publishing
 

@@ -1,14 +1,17 @@
 {{- /* Returns one week's announcements from data/<term>/announcements.yaml, newest first. An announcement belongs
-       to the week whose Sunday-to-Sunday range holds its date. On the same day, the one further down the file
+       to the week whose Sunday-to-Sunday range holds its date. Week 1 also gets the ones dated before it, like a
+       welcome sent before the quarter starts. On the same day, the one further down the file
        counts as newer. Announcements with no text are left out. Each is a dict of date (a time.Time), iso
        ("YYYY-MM-DD"), time and text. Input: one week from calendar.yaml. */ -}}
+{{- $term := partial "term.html" . -}}
 {{- $start := time.AsTime .release -}}
 {{- $end := $start.AddDate 0 0 7 -}}
+{{- $first := eq (string .week) (string (index $term.calendar 0).week) -}}
 {{- $found := slice -}}
-{{- range $n, $a := (partial "term.html" .).announcements | default slice -}}
+{{- range $n, $a := $term.announcements | default slice -}}
   {{- $text := trim (string ($a.text | default "")) " \n" -}}
   {{- $date := time.AsTime $a.date -}}
-  {{- if and $text (ge $date.Unix $start.Unix) (lt $date.Unix $end.Unix) -}}
+  {{- if and $text (or $first (ge $date.Unix $start.Unix)) (lt $date.Unix $end.Unix) -}}
     {{- $iso := $date.Format "2006-01-02" -}}
     {{- $found = $found | append (dict "date" $date "iso" $iso "time" (trim (string ($a.time | default "")) " ")
       "text" $text "order" (printf "%s-%04d" $iso $n)) -}}

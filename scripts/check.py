@@ -104,9 +104,10 @@ ANNOUNCEMENT_KEYS = ("date", "time", "text", "email")
 
 
 def _announcements(items, calendar, where):
-    """Check that each announcement has a date in one of the weeks, a quoted time and some text.
+    """Check that each announcement has a date no later than the last week, a quoted time and some text.
 
-    An unquoted time like 9:00 reads as a number in YAML, and a date outside every week would never show.
+    An unquoted time like 9:00 reads as a number in YAML, and a date after the last week would never show.
+    A date before week 1 shows in week 1.
     """
     import datetime
     problems = []
@@ -130,8 +131,8 @@ def _announcements(items, calendar, where):
         except ValueError:
             problems.append(f"{what} has date {a.get('date')!r}. Write it as \"YYYY-MM-DD\".")
             date = None
-        if date and not any(start <= date < end for start, end in weeks):
-            problems.append(f"{what} is dated {date}, which isn't in any week, so the site won't show it")
+        if date and weeks and date >= weeks[-1][1]:
+            problems.append(f"{what} is dated {date}, after the last week, so the site won't show it")
         if not isinstance(a.get("time", ""), str):
             problems.append(f"{what} has time {a.get('time')!r}. Put the time in quotes, like \"9:00 AM\".")
         if not str(a.get("text") or "").strip():

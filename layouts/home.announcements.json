@@ -8,7 +8,7 @@
   {{- if $text -}}
     {{- $date := time.AsTime .date -}}
     {{- $time := trim (string (.time | default "")) " " -}}
-    {{- $week := 0 -}}
+    {{- $week := (index $term.calendar 0).week -}}{{- /* for one dated before week 1 */ -}}
     {{- range $term.calendar -}}
       {{- $start := time.AsTime .release -}}
       {{- if and (ge $date.Unix $start.Unix) (lt $date.Unix ($start.AddDate 0 0 7).Unix) }}{{ $week = .week }}{{ end -}}

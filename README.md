@@ -72,7 +72,7 @@ The rows near the top change often. The rows near the bottom almost never do.
 ## Adding things
 
 - **A link.** Paste the URL into `data/<term>/links.yaml` and push.
-- **A paper.** In `links.yaml`, add it to a class day under `required` or `recommended`, with its type (review or experimental), name ("Eagleman 2008"), title, journal and url. The url is where its PDF button goes. Under `read`, give one line for the whole paper (`read: The whole paper`), or a list of parts, which the site shows under "Read these parts". Optional papers don't need `read`. `pixi run check` catches misspelled keys and types, papers with no title, and a `read` line with a colon that isn't in quotes.
+- **A paper.** In `links.yaml`, add it to a class day under `required` or `recommended`, with its type (review or experimental), name ("Eagleman 2008"), title, journal and url. The url is where its PDF button goes. Under `read`, give one line for the whole paper (`read: The whole paper`), or a list of parts, which the site shows under "Read these parts". Optional papers don't need `read`. Each required paper shows a due date, the next class day after the class it's listed under. `pixi run check` catches misspelled keys and types, papers with no title, and a `read` line with a colon that isn't in quotes.
 - **Podcast links.** Put the course's page on podcast.ucsd.edu (like `https://podcast.ucsd.edu/watch/wi27/cogs177_a00`) in `course.podcast` in `links.yaml`. Each class day then links to that URL plus `/1`, `/2`, `/3` and so on, in calendar order, from the day of the class. Exam days don't get one. If a class isn't recorded, add `recorded: false` to it in `calendar.yaml`. A podcast URL given on a day always wins.
 - **An announcement.** Add it to the end of `data/<term>/announcements.yaml` with its date, time and text. It shows in a yellow box at the top of the week its date falls in, newest first, and is emailed to the class (see below) unless it has `email: false`. For a banner on every page instead, use `announcement` in `course.yaml`.
 - **A callout.** In a markdown page, put `{.important}` on the line right under a paragraph to show it as a callout. `{.note}`, `{.caution}` and `{.warning}` work too. The text above the home page schedule is in `content/_index.md`.
@@ -82,16 +82,16 @@ The rows near the top change often. The rows near the bottom almost never do.
 
 ## Emailing announcements
 
-Each new announcement is emailed to the class from Kyle's UCSD Gmail. A Google Apps Script, `scripts/announcements-email.gs`, runs in that account every 15 minutes. It reads the site's `announcements.json` and emails any announcement it hasn't sent yet to the addresses in a roster sheet. The roster stays in Google Drive and never goes in this public repo. Nothing runs on GitHub.
+Each new announcement is emailed to the class from Kyle's UCSD Gmail. A Google Apps Script, `scripts/announcements-email.gs`, runs in that account every 30 minutes. It reads the site's `announcements.json` and emails any announcement it hasn't sent yet to the addresses in a roster sheet. The roster stays in Google Drive and never goes in this public repo. Nothing runs on GitHub.
 
 Set it up once a term, after the site with `announcements.json` is live:
 
 1. **Make the roster.** Create a Google Sheet in your UCSD Drive with one student email per row in column A. A header row is fine. Copy the sheet's id from its URL, the long part between `/d/` and `/edit`.
 2. **Add the script.** At script.google.com, click **New project** and name it "COGS 177 announcements". Replace everything in `Code.gs` with `scripts/announcements-email.gs`, paste the sheet id into `rosterSheetId`, and save.
-3. **Run setup.** Pick `setup` in the toolbar and click **Run**. Google asks for permission to read the sheet, fetch the site and send email as you. Because the script is your own, it warns that the app isn't verified. Click **Advanced**, then go to the project. Setup marks the announcements already on the site as sent, so they don't go out, and starts the 15-minute timer.
+3. **Run setup.** Pick `setup` in the toolbar and click **Run**. Google asks for permission to read the sheet, fetch the site and send email as you. Because the script is your own, it warns that the app isn't verified. Click **Advanced**, then go to the project. Setup marks the announcements already on the site as sent, so they don't go out, and starts the 30-minute timer.
 4. **Test it.** Run `sendTestToMe` to email the newest announcement to yourself only.
 
-After that, adding an announcement to `announcements.yaml` and pushing to main is all it takes. Students get it within about 15 minutes of the deploy, from your address with each other's addresses hidden. Edit the sheet as students add or drop. `resendNewest` sends the newest announcement again, and `stop` turns the timer off at the end of the term.
+After that, adding an announcement to `announcements.yaml` and pushing to main is all it takes. Students get it within about 30 minutes of the deploy, from your address with each other's addresses hidden. Edit the sheet as students add or drop. `resendNewest` sends the newest announcement again, and `stop` turns the timer off at the end of the term.
 
 ## Publishing
 

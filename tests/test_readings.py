@@ -71,6 +71,16 @@ def test_journal_and_type_are_not_shown(week):
     expect(unposted).not_to_contain_text("Experimental")
 
 
+def test_required_papers_are_due_on_the_next_class_day(week):
+    page, first, second = week
+    papers = first.locator("[data-readings] [data-paper]")
+    next_day = second.get_attribute("data-date")
+    for n in range(3):   # the three required papers that have a title
+        expect(papers.nth(n).locator("[data-due] time")).to_have_attribute("datetime", next_day)
+    expect(papers.nth(0).locator("[data-due]")).to_contain_text("Due ")
+    expect(papers.nth(3).locator("[data-due]")).to_have_count(0)   # optional papers have no due date
+
+
 def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
     _, first, _ = week
     posted, unposted = (first.locator("[data-readings] [data-paper]").nth(n) for n in (0, 1))

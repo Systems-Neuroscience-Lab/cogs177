@@ -2,13 +2,13 @@
  * Emails new course announcements to the class.
  *
  * The course website is the source of truth. This script runs in Kyle's UCSD Google account at
- * script.google.com. Every 15 minutes it reads the site's announcements.json, and it emails each
+ * script.google.com. Every 30 minutes it reads the site's announcements.json, and it emails each
  * announcement it hasn't sent yet to the students in the roster sheet. Nothing here runs on GitHub.
  * The setup steps are in the README, under "Emailing announcements".
  *
  * Run these from the editor by picking one in the toolbar and clicking Run:
  *   setup         Once a term. It asks for permission, marks the announcements already on the site as
- *                 sent so they don't go out, and starts the 15-minute timer.
+ *                 sent so they don't go out, and starts the 30-minute timer.
  *   sendTestToMe  Emails the newest announcement to you only, so you can see what students get.
  *   checkForNew   What the timer runs. It emails any new announcements to the class.
  *   resendNewest  Emails the newest announcement to the class again.
@@ -19,7 +19,7 @@ const CONFIG = {
   feedUrl: "https://kshannon-ucsd.github.io/cogs177/announcements.json",
   rosterSheetId: "PASTE_THE_SHEET_ID_HERE", // the long id in the sheet's URL, between /d/ and /edit
   rosterTab: "email", // the tab in that sheet with the emails, one per row in column A
-  senderName: "COGS 177",
+  senderName: "Kyle Shannon",
   batchSize: 25, // Gmail allows up to 50 recipients on one email
 };
 
@@ -30,11 +30,11 @@ function setup() {
   const roster = readRoster_();
   markSent_(feed.announcements.map((a) => a.id));
   stop(); // so running setup twice doesn't start two timers
-  ScriptApp.newTrigger("checkForNew").timeBased().everyMinutes(15).create();
+  ScriptApp.newTrigger("checkForNew").timeBased().everyMinutes(30).create();
   Logger.log(
     `Ready. ${feed.announcements.length} announcement(s) already on the site are marked as sent. ` +
       `The roster has ${roster.length} email address(es). New announcements go out within about ` +
-      `15 minutes of the site deploying.`
+      `30 minutes of the site deploying.`
   );
 }
 
@@ -89,15 +89,15 @@ function sendToClass_(feed, a, roster) {
 }
 
 function message_(feed, a) {
-  const course = feed.course.split(",")[0]; // "COGS 177"
+  const title = `${feed.course.split(",")[0]} announcement`; // "COGS 177 announcement"
   return {
     name: CONFIG.senderName,
-    subject: `[${course}] ${shorten_(a.text, 70)}`,
-    body: `${a.text}\n\nPosted ${a.when}. See it on the course website: ${a.url}\n`,
+    subject: `${title}, ${a.when.split(" at ")[0]}`, // "COGS 177 announcement, Tue Jan 5"
+    body: `${title}, ${a.when}\n\n${a.text}\n\nSee it on the course website: ${a.url}\n`,
     htmlBody:
+      `<p><strong>${title}</strong>, ${a.when}</p>` +
       `<p>${a.html}</p>` +
-      `<p style="color:#64748b;font-size:13px">Posted ${a.when}. ` +
-      `<a href="${a.url}">See it on the course website</a>.</p>`,
+      `<p><a href="${a.url}">See it on the course website</a></p>`,
   };
 }
 

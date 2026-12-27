@@ -1,0 +1,17 @@
+{{- /* A week's announcements, newest first, in a yellow box under the week's header. A week with none shows
+       nothing. Input: one week from calendar.yaml. */ -}}
+{{- with partial "schedule/week-announcements.html" . }}
+<div data-announcements class="border-b border-amber-200 bg-amber-50 px-5 py-3">
+  <ul class="space-y-3">
+    {{- range . }}
+    <li data-announcement class="flex items-start gap-3">
+      {{ partial "icon.html" (dict "name" "megaphone" "class" "mt-0.5 size-5 shrink-0 text-amber-600") }}
+      <div class="min-w-0">
+        <p class="text-xs font-semibold text-amber-800"><span class="tracking-wide uppercase">Announcement</span> · <time datetime="{{ .iso }}">{{ .date.Format "Mon Jan 2" }}</time>{{ with .time }} · {{ . }}{{ end }}</p>
+        <div class="mt-0.5 text-sm leading-relaxed text-slate-800 [&_a]:text-brand-700 [&_a]:underline">{{ .text | markdownify }}</div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

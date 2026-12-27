@@ -5,6 +5,7 @@ site's time zone. A week's material is:
   - its class days in links.yaml: slides, podcast and papers
   - its entry in calendar.yaml, except `week` and `release`, because moving a week's dates isn't new material
   - its demo folders in content/demos/ and its notebook in notebooks/
+  - its announcements in announcements.yaml, the ones dated from its Sunday to the next
 A week's date is the newest commit that changed any of these lines or files. Uncommitted edits count as today.
 
 The home page shows "Last updated" only on weeks that have something in them, so a week nobody has
@@ -97,6 +98,20 @@ def main():
         if key.value == "days":
             day_lines = {k.value: lines(k, v, links_text.splitlines()) for k, v in value.value}
 
+    # Lines of each announcement in announcements.yaml, with its date.
+    announcements = []
+    ann_path = folder / "announcements.yaml"
+    if ann_path.exists():
+        ann_text = ann_path.read_text()
+        ann_times = line_times(ann_path)
+        root = yaml.compose(ann_text)
+        for item in (root.value if root is not None and root.id == "sequence" else []):
+            if item.id != "mapping":
+                continue
+            date = next((str(v.value) for k, v in item.value if k.value == "date"), "")
+            times_of = [ann_times.get(n) for n in lines(item, item, ann_text.splitlines())]
+            announcements.append((date, times_of))
+
     cal_text = cal_path.read_text()
     weeks, nodes = yaml.safe_load(cal_text), yaml.compose(cal_text).value
     dates = {}
@@ -109,6 +124,14 @@ def main():
             times += [links_times.get(n) for n in day_lines.get(str(day["date"]), ())]
             if day.get("demo"):
                 times.append(path_time(ROOT / "content" / "demos" / str(day["demo"])))
+        start = datetime.date.fromisoformat(str(week["release"]))
+        end = start + datetime.timedelta(days=7)
+        for date, ann in announcements:
+            try:
+                if start <= datetime.date.fromisoformat(date) < end:
+                    times += ann
+            except ValueError:   # pixi run check reports dates it can't read
+                pass
         if week.get("notebook"):
             notebook = ROOT / "notebooks" / f"{week['notebook']}.ipynb"
             if notebook.exists():

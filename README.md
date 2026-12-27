@@ -49,6 +49,7 @@ The rows near the top change often. The rows near the bottom almost never do.
 | How often | What | Where |
 |---|---|---|
 | Weekly | Canvas, Gradescope, Piazza and podcast links, and each class day's slides and papers | `data/<term>/links.yaml` |
+| Weekly | Announcements, like date changes | `data/<term>/announcements.yaml` |
 | Each term | Which term the site shows | `params.term` in `hugo.yaml` |
 | Each term | The schedule, and which demo and notebook go with which day | `data/<term>/calendar.yaml` |
 | Each term | Class times, room, welcome line, exam dates and announcement | `data/<term>/course.yaml` |
@@ -64,7 +65,7 @@ The rows near the top change often. The rows near the bottom almost never do.
 
 - Every week is on the home page all quarter. Nothing opens or closes on a date.
 - To hide something until it's ready, leave it out of `data/<term>/` or comment it out with `#`. A link left as `""` shows as a gray link that can't be clicked.
-- A week shows **Last updated** once it has something in it, like a link, a paper, a demo or a notebook. The date comes from the newest commit that changed that week in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Changing the week's dates doesn't count. An automatic podcast link counts from its class day. `scripts/updated.py` works this out from git, and `pixi run dev`, `pixi run build` and the deploy all run it.
+- A week shows **Last updated** once it has something in it, like a link, a paper, a demo, a notebook or an announcement. The date comes from the newest commit that changed that week in `links.yaml`, `calendar.yaml` or `announcements.yaml`, its demo folder or its notebook. Changing the week's dates doesn't count. An automatic podcast link counts from its class day. `scripts/updated.py` works this out from git, and `pixi run dev`, `pixi run build` and the deploy all run it.
 - GitHub rebuilds the site every night, so each podcast link shows up on the day of its class.
 - **This repo is public.** Anyone can read what's committed here, even if the site doesn't link to it. Demo pages are always at `/demos/<name>/`. Exams, solutions, answer keys and grades go in the private `cogs177-instructor` repo.
 
@@ -73,6 +74,7 @@ The rows near the top change often. The rows near the bottom almost never do.
 - **A link.** Paste the URL into `data/<term>/links.yaml` and push.
 - **A paper.** In `links.yaml`, add it to a class day under `required` or `recommended`, with its type (review or experimental), name ("Eagleman 2008"), title, journal and url. The url is where its PDF button goes. Under `read`, give one line for the whole paper (`read: The whole paper`), or a list of parts, which the site shows under "Read these parts". Optional papers don't need `read`. `pixi run check` catches misspelled keys and types, papers with no title, and a `read` line with a colon that isn't in quotes.
 - **Podcast links.** Put the course's page on podcast.ucsd.edu (like `https://podcast.ucsd.edu/watch/wi27/cogs177_a00`) in `course.podcast` in `links.yaml`. Each class day then links to that URL plus `/1`, `/2`, `/3` and so on, in calendar order, from the day of the class. Exam days don't get one. If a class isn't recorded, add `recorded: false` to it in `calendar.yaml`. A podcast URL given on a day always wins.
+- **An announcement.** Add it to the end of `data/<term>/announcements.yaml` with its date, time and text. It shows in a yellow box at the top of the week its date falls in, newest first. For a banner on every page instead, use `announcement` in `course.yaml`.
 - **A callout.** In a markdown page, put `{.important}` on the line right under a paragraph to show it as a callout. `{.note}`, `{.caution}` and `{.warning}` work too. The text above the home page schedule is in `content/_index.md`.
 - **A staff member.** Add them to `data/<term>/staff.yaml` and put their photo in `assets/images/staff/`.
 - **A demo.** Run `pixi run new-demo head-direction`, then edit `content/demos/head-direction/index.md` and `demo.ts`. Add `demo: head-direction` to the class day in `calendar.yaml` that uses it.
@@ -87,7 +89,7 @@ The rows near the top change often. The rows near the bottom almost never do.
 ## A new term (like Winter 2028)
 
 1. Copy `data/wi27/` to `data/wi28/`, and set `params.term: wi28` in `hugo.yaml`.
-2. Update `course.yaml` and `staff.yaml`, change the dates in `calendar.yaml`, and clear `links.yaml`, including the podcast URL.
+2. Update `course.yaml` and `staff.yaml`, change the dates in `calendar.yaml`, and clear `links.yaml`, including the podcast URL, and `announcements.yaml`.
 3. On a branch, run `pixi update`, `pixi run check` and `pixi run -e test test`, and fix anything that broke.
 4. Run `pixi run dev`, click through the site, and push. If the repo has had no commits for 60 days or more, GitHub pauses the nightly build. A new commit starts it again.
 

@@ -1,7 +1,8 @@
 {{- /* One week of the schedule. Input: one week from calendar.yaml.
        Every week shows everything it has. To hide something until it's ready, leave it out or comment it out in data/<term>/.
        assets/ts/jump.ts uses data-start and data-end, Sunday to the next Sunday, to find the current week.
-       The header shows when the week's material last changed, from schedule/updated.html. */ -}}
+       The header shows when the week's material last changed, from schedule/updated.html. Any announcements
+       for the week show under it, from schedule/announcements.html. */ -}}
 {{- $w := . -}}
 {{- $release := time.AsTime $w.release -}}
 {{- $mon := $release.AddDate 0 0 1 -}}
@@ -23,6 +24,7 @@
     <span data-updated="{{ . }}" class="ml-auto text-xs text-slate-500">Last updated <time datetime="{{ . }}">{{ (time.AsTime .).Format "Jan 2" }}</time></span>
     {{- end }}
   </header>
+  {{- partial "schedule/announcements.html" $w }}
   <div class="divide-y divide-slate-100">
     {{- with $w.notebook }}
       {{- $slug := string . }}

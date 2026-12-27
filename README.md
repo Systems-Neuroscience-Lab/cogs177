@@ -1,9 +1,9 @@
 # COGS 177: Space and Time in the Brain
 
-[![CI](https://github.com/kshannon-ucsd/cogs177/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kshannon-ucsd/cogs177/actions/workflows/ci.yml)
-[![Deploy site](https://github.com/kshannon-ucsd/cogs177/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/kshannon-ucsd/cogs177/actions/workflows/pages.yml)
+[![CI](https://github.com/systems-neuroscience-lab/cogs177/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/systems-neuroscience-lab/cogs177/actions/workflows/ci.yml)
+[![Deploy site](https://github.com/systems-neuroscience-lab/cogs177/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/systems-neuroscience-lab/cogs177/actions/workflows/pages.yml)
 
-**Website: [kshannon-ucsd.github.io/cogs177](https://kshannon-ucsd.github.io/cogs177/)**
+**Website: [systems-neuroscience-lab.github.io/cogs177](https://systems-neuroscience-lab.github.io/cogs177/)**
 
 This is the course website for UCSD COGS 177. It's built with [Hugo](https://gohugo.io) and Tailwind CSS and hosted on GitHub Pages. It has three parts:
 

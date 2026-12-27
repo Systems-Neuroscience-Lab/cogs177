@@ -18,8 +18,9 @@
 const CONFIG = {
   feedUrl: "https://kshannon-ucsd.github.io/cogs177/announcements.json",
   rosterSheetId: "PASTE_THE_SHEET_ID_HERE", // the long id in the sheet's URL, between /d/ and /edit
+  rosterTab: "email", // the tab in that sheet with the emails, one per row in column A
   senderName: "COGS 177",
-  batchSize: 45, // Gmail allows up to 50 recipients on one email
+  batchSize: 25, // Gmail allows up to 50 recipients on one email
 };
 
 const SENT_KEY = "sentIds";
@@ -109,10 +110,11 @@ function fetchFeed_() {
   return JSON.parse(response.getContentText());
 }
 
-// Returns the email addresses in column A of the roster sheet's first tab. Anything else is skipped,
-// such as a header row, and each address is used once.
+// Returns the email addresses in column A of the roster tab. Anything else is skipped, such as a header
+// row, and each address is used once. Other tabs in the sheet are ignored.
 function readRoster_() {
-  const sheet = SpreadsheetApp.openById(CONFIG.rosterSheetId).getSheets()[0];
+  const sheet = SpreadsheetApp.openById(CONFIG.rosterSheetId).getSheetByName(CONFIG.rosterTab);
+  if (!sheet) throw new Error(`The roster sheet has no tab named "${CONFIG.rosterTab}".`);
   const rows = sheet.getRange(1, 1, Math.max(sheet.getLastRow(), 1), 1).getValues();
   const emails = rows
     .map((row) => String(row[0]).trim().toLowerCase())

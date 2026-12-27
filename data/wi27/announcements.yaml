@@ -4,6 +4,10 @@
 #   date   the day it went out, as a quoted "YYYY-MM-DD"
 #   time   when it went out, in quotes, like "9:00 AM". Leave it "" to show only the date.
 #   text   the announcement. **Bold** and [links](https://...) work.
+#   email  optional. Set it to false to show the announcement on the site without emailing it.
+# Every other announcement is emailed to the class within about 15 minutes of the site deploying
+# (see "Emailing announcements" in the README). The emailer tells announcements apart by date and time,
+# so give each one its own, and know that changing either sends it again. Fixing the text doesn't.
 # Add each new one at the end of the list. For a banner on every page instead, use announcement in course.yaml.
 
 - date: "2027-01-05"

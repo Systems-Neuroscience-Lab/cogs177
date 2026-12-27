@@ -100,7 +100,7 @@ def data_consistency():
     return problems
 
 
-ANNOUNCEMENT_KEYS = ("date", "time", "text")
+ANNOUNCEMENT_KEYS = ("date", "time", "text", "email")
 
 
 def _announcements(items, calendar, where):
@@ -136,6 +136,16 @@ def _announcements(items, calendar, where):
             problems.append(f"{what} has time {a.get('time')!r}. Put the time in quotes, like \"9:00 AM\".")
         if not str(a.get("text") or "").strip():
             problems.append(f"{what} has no text, so the site leaves it out")
+        if "email" in a and not isinstance(a["email"], bool):
+            problems.append(f"{what} has email {a['email']!r}. Use true or false.")
+    seen = {}
+    for n, a in enumerate(items, 1):
+        if isinstance(a, dict):
+            key = (str(a.get("date")), str(a.get("time") or "").strip())
+            if key in seen:
+                problems.append(f"{where}: announcements {seen[key]} and {n} have the same date and time. Give one a "
+                                "different time, because the emailer tells announcements apart by date and time.")
+            seen.setdefault(key, n)
     return problems
 
 

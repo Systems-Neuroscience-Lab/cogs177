@@ -1,10 +1,11 @@
 """Weekly announcements from announcements.yaml. They show in a box under a week's header, newest first,
-and a week with none has no box.
+and a week with none has no box. The site also writes them to announcements.json for the emailer.
 
-Builds a copy of the site with two announcements in week 1, one in week 3 with no time, and one with no
-text, which the site leaves out. Then checks how weeks 1 to 3 render.
+Builds a copy of the site with two announcements in week 1, one in week 3 with no time and email: false,
+and one with no text, which the site leaves out. Then checks how weeks 1 to 3 render, and the feed.
 """
 
+import json
 import re
 
 import pytest
@@ -14,21 +15,28 @@ from playwright.sync_api import expect
 from conftest import NOW, ROOT, build_copy, copy_site
 
 ANNOUNCEMENTS = [
-    {"date": "2027-01-05", "time": "9:00 AM", "text": "The first one, with **bold** text."},
+    {"date": "2027-01-05", "time": "9:00 AM", "text": "The first one, with **bold** text and [the lab](student-lab/)."},
     {"date": "2027-01-07", "time": "2:30 PM", "text": "The second one, with [a link](https://example.test/a)."},
-    {"date": "2027-01-19", "time": "", "text": "A week 3 one with no time."},
+    {"date": "2027-01-19", "time": "", "text": "A week 3 one with no time.", "email": False},
     {"date": "2027-01-20", "time": "8:00 AM", "text": ""},
 ]
 
 
 @pytest.fixture(scope="module")
-def weeks(tmp_path_factory, browser):
-    """Weeks 1 to 3 of the built copy, each loaded on its own in a browser page. Returns {week: page}."""
+def built(tmp_path_factory):
+    """A copy of the site with ANNOUNCEMENTS, built. Returns (home page HTML, announcements.json as data)."""
     tmp = tmp_path_factory.mktemp("announcements")
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
     (folder / "announcements.yaml").write_text(yaml.safe_dump(ANNOUNCEMENTS, allow_unicode=True, sort_keys=False))
     html = build_copy(src, tmp / "out", NOW)
+    return html, json.loads((tmp / "out" / "announcements.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def weeks(built, browser):
+    """Weeks 1 to 3 of the built copy, each loaded on its own in a browser page. Returns {week: page}."""
+    html, _ = built
     pages = {}
     for week in (1, 2, 3):
         section = re.search(rf'<section id="week-{week}".*?</section>', html, re.DOTALL).group(0)
@@ -38,6 +46,19 @@ def weeks(tmp_path_factory, browser):
     yield pages
     for page in pages.values():
         page.close()
+
+
+def test_the_feed_has_each_announcement_for_the_emailer(built):
+    _, feed = built
+    assert feed["course"] == "COGS 177, Winter 2027"
+    items = feed["announcements"]
+    assert [a["id"] for a in items] == ["2027-01-05 9:00 AM", "2027-01-07 2:30 PM", "2027-01-19"]   # no empty one
+    assert [a["week"] for a in items] == [1, 1, 3]
+    assert [a["email"] for a in items] == [True, True, False]
+    assert items[0]["when"] == "Tue Jan 5 at 9:00 AM" and items[2]["when"] == "Tue Jan 19"
+    assert items[2]["url"] == "http://example.test/cogs177/#week-3"
+    assert items[0]["text"] == "The first one, with bold text and the lab."
+    assert 'href="http://example.test/cogs177/student-lab/"' in items[0]["html"]   # links work in email
 
 
 def test_newest_first_with_date_and_time(weeks):

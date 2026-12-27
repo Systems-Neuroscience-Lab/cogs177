@@ -46,6 +46,6 @@
         {{- end }}
       </div>
     </div>
-    {{- partial "schedule/readings.html" (dict "links" $links) }}
+    {{- partial "schedule/readings.html" (dict "links" $links "due" (index (partialCached "next-class-days.html" . "next-class-days") $iso)) }}
   </div>
 </article>

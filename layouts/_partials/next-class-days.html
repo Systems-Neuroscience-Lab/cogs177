@@ -1,0 +1,12 @@
+{{- /* Returns the next class day after each class day, as a dict from "YYYY-MM-DD" to the next day's time.Time,
+       in calendar.yaml order. The last class day has none. A required paper is due on the next class day
+       after the class it's listed under. */ -}}
+{{- $days := slice -}}
+{{- range (partial "term.html" .).calendar }}{{ range .days }}{{ $days = $days | append (time.AsTime .date) }}{{ end }}{{ end -}}
+{{- $next := dict -}}
+{{- range $i, $day := $days -}}
+  {{- if lt (add $i 1) (len $days) -}}
+    {{- $next = merge $next (dict ($day.Format "2006-01-02") (index $days (add $i 1))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $next -}}

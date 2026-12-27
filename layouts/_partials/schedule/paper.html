@@ -1,6 +1,7 @@
-{{- /* One paper in a day's readings: a Required or Optional chip, its name and title, what to read in it,
-       and a PDF button. The button is gray until the paper has a URL. The journal and type in links.yaml
-       aren't shown. Input: "paper" (a dict from day-links.html) and "required" (true or false). */ -}}
+{{- /* One paper in a day's readings: a Required or Optional chip, its name and title, when it's due, what to
+       read in it, and a PDF button. The button is gray until the paper has a URL. The journal and type in
+       links.yaml aren't shown. Input: "paper" (a dict from day-links.html), "required" (true or false) and
+       "due", the day a required paper is due, if there is a next class day. */ -}}
 {{- $p := .paper -}}
 <li data-paper="{{ $p.type }}" data-reading="{{ cond .required "required" "recommended" }}" class="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
   {{- if .required }}
@@ -12,6 +13,9 @@
     <p class="text-sm leading-snug text-slate-900">
       {{- with $p.name }}<span class="font-semibold">{{ . }}</span> · {{ end -}}
       <span data-paper-title>{{ $p.title }}</span></p>
+    {{- with .due }}
+    <p data-due class="mt-0.5 text-xs font-semibold text-red-700">Due <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "Mon Jan 2" }}</time></p>
+    {{- end }}
     {{- with $p.readLine }}
     <p data-read class="mt-1 text-sm leading-6 text-slate-600"><span class="font-medium text-slate-700">Read:</span> {{ . | markdownify }}</p>
     {{- end }}

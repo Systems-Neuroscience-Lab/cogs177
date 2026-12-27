@@ -16,7 +16,7 @@
  */
 
 const CONFIG = {
-  feedUrl: "https://kshannon-ucsd.github.io/cogs177/announcements.json",
+  feedUrl: "https://systems-neuroscience-lab.github.io/cogs177/announcements.json",
   rosterSheetId: "PASTE_THE_SHEET_ID_HERE", // the long id in the sheet's URL, between /d/ and /edit
   rosterTab: "email", // the tab in that sheet with the emails, one per row in column A
   senderName: "Kyle Shannon",

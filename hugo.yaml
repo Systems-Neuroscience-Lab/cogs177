@@ -1,5 +1,5 @@
 # Site settings. The only line that changes from term to term is params.term.
-baseURL: https://kshannon-ucsd.github.io/cogs177/   # CI replaces this with the real Pages URL.
+baseURL: https://systems-neuroscience-lab.github.io/cogs177/   # CI replaces this with the real Pages URL.
 title: "COGS 177 · Space and Time in the Brain"
 locale: en-US
 timeZone: America/Los_Angeles

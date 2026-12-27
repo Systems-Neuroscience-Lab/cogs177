@@ -1,7 +1,7 @@
 # Course announcements, for date changes and other important news. Each one shows in a yellow box at the
 # top of the week its date falls in, newest first. A week with no announcements shows no box.
 # Each announcement has:
-#   date   the day it went out, as a quoted "YYYY-MM-DD"
+#   date   the day it went out, as a quoted "YYYY-MM-DD". One dated before week 1 shows in week 1.
 #   time   when it went out, in quotes, like "9:00 AM". Leave it "" to show only the date.
 #   text   the announcement. **Bold** and [links](https://...) work.
 #   email  optional. Set it to false to show the announcement on the site without emailing it.
@@ -10,6 +10,6 @@
 # so give each one its own, and know that changing either sends it again. Fixing the text doesn't.
 # Add each new one at the end of the list. For a banner on every page instead, use announcement in course.yaml.
 
-- date: "2027-01-05"
-  time: "9:00 AM"
-  text: Course announcements made in class are duplicated here. Be sure to check the website often for any important announcements.
+- date: "2026-12-27"
+  time: "1:37 PM"
+  text: -- TEST-- Welcome to COGS 177! All announcements made in class appear here, and they'll be emailed to you as well. We look forward to seeing you in class! -- TEST--

@@ -5,7 +5,8 @@ site's time zone. A week's material is:
   - its class days in links.yaml: slides, podcast and papers
   - its entry in calendar.yaml, except `week` and `release`, because moving a week's dates isn't new material
   - its demo folders in content/demos/ and its notebook in notebooks/
-  - its announcements in announcements.yaml, the ones dated from its Sunday to the next
+  - its announcements in announcements.yaml, the ones dated from its Sunday to the next, and for week 1 also
+    the ones dated before it
 A week's date is the newest commit that changed any of these lines or files. Uncommitted edits count as today.
 
 The home page shows "Last updated" only on weeks that have something in them, so a week nobody has
@@ -115,7 +116,7 @@ def main():
     cal_text = cal_path.read_text()
     weeks, nodes = yaml.safe_load(cal_text), yaml.compose(cal_text).value
     dates = {}
-    for week, node in zip(weeks, nodes):
+    for n, (week, node) in enumerate(zip(weeks, nodes)):
         times = []
         for key, value in node.value:
             if key.value not in NOT_MATERIAL:
@@ -128,7 +129,8 @@ def main():
         end = start + datetime.timedelta(days=7)
         for date, ann in announcements:
             try:
-                if start <= datetime.date.fromisoformat(date) < end:
+                day = datetime.date.fromisoformat(date)
+                if (n == 0 or start <= day) and day < end:
                     times += ann
             except ValueError:   # pixi run check reports dates it can't read
                 pass

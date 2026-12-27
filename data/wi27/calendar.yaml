@@ -10,6 +10,7 @@
 #   notebook       optional. One Student Lab notebook, given as its file name in notebooks/ without .ipynb.
 #   notebook_wip   optional. Set it to true while the notebook is being written. The site then marks it
 #                  WIP and turns off Open and Download.
+#   notebook_due   optional. The day the notebook is due, as a quoted "YYYY-MM-DD". It's due at 11:59 PM.
 # Write dates as quoted strings, "YYYY-MM-DD", and keep the class days in date order.
 #
 # The podcast links number the class days 1, 2, 3 and so on in this order. If a class isn't recorded,
@@ -42,6 +43,7 @@
 - week: 5
   release: "2027-01-31"
   notebook: extra-credit-notebook-1
+  notebook_due: "2027-02-02"   # the Tuesday before the midterm
   days:
     - { date: "2027-02-02", type: review, title: "Midterm review" }
     - { date: "2027-02-04", type: exam, title: "Midterm" }
@@ -74,6 +76,7 @@
   release: "2027-03-07"
   notebook: extra-credit-notebook-2
   notebook_wip: true
+  notebook_due: "2027-03-09"   # the Tuesday before the final
   days:
     - { date: "2027-03-09", type: review, title: "Final review" }
     - { date: "2027-03-11", type: exam, title: "Final (weeks 6–9)" }

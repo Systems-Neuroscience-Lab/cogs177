@@ -92,6 +92,11 @@ def data_consistency():
             if not (ROOT / "notebooks" / f"{slug}.ipynb").exists():
                 problems.append(f"{cal}: {week} uses notebook {slug!r}, "
                                 f"but notebooks/{slug}.ipynb does not exist")
+        if due := w.get("notebook_due"):
+            if not w.get("notebook"):
+                problems.append(f"{cal}: {week} has notebook_due but no notebook")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(due)):
+                problems.append(f"{cal}: {week} has notebook_due {due!r}. Write it as \"YYYY-MM-DD\".")
     return problems
 
 

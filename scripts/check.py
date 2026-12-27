@@ -78,6 +78,8 @@ def data_consistency():
     for date in sorted(link_dates - set(dates)):
         problems.append(f"{lnk}: days entry {date} is not a class day in {cal}")
     problems += _readings(load_yaml(data / "links.yaml") or {}, lnk)
+    if (data / "announcements.yaml").exists():
+        problems += _announcements(load_yaml(data / "announcements.yaml"), calendar, f"data/{term()}/announcements.yaml")
 
     for w in calendar:
         week = f"week {w.get('week')}"
@@ -90,6 +92,60 @@ def data_consistency():
             if not (ROOT / "notebooks" / f"{slug}.ipynb").exists():
                 problems.append(f"{cal}: {week} uses notebook {slug!r}, "
                                 f"but notebooks/{slug}.ipynb does not exist")
+        if due := w.get("notebook_due"):
+            if not w.get("notebook"):
+                problems.append(f"{cal}: {week} has notebook_due but no notebook")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(due)):
+                problems.append(f"{cal}: {week} has notebook_due {due!r}. Write it as \"YYYY-MM-DD\".")
+    return problems
+
+
+ANNOUNCEMENT_KEYS = ("date", "time", "text", "email")
+
+
+def _announcements(items, calendar, where):
+    """Check that each announcement has a date in one of the weeks, a quoted time and some text.
+
+    An unquoted time like 9:00 reads as a number in YAML, and a date outside every week would never show.
+    """
+    import datetime
+    problems = []
+    if items is None:
+        return problems
+    if not isinstance(items, list):
+        return [f"{where}: should be a list of announcements, each starting with '- '"]
+    weeks = []
+    for w in calendar:
+        start = datetime.date.fromisoformat(str(w["release"]))
+        weeks.append((start, start + datetime.timedelta(days=7)))
+    for n, a in enumerate(items, 1):
+        what = f"{where}: announcement {n}"
+        if not isinstance(a, dict):
+            problems.append(f"{what} should have {', '.join(ANNOUNCEMENT_KEYS)}")
+            continue
+        for key in sorted(set(a) - set(ANNOUNCEMENT_KEYS)):
+            problems.append(f"{what} has unknown key {key!r} (expected one of {', '.join(ANNOUNCEMENT_KEYS)})")
+        try:
+            date = datetime.date.fromisoformat(str(a.get("date")))
+        except ValueError:
+            problems.append(f"{what} has date {a.get('date')!r}. Write it as \"YYYY-MM-DD\".")
+            date = None
+        if date and not any(start <= date < end for start, end in weeks):
+            problems.append(f"{what} is dated {date}, which isn't in any week, so the site won't show it")
+        if not isinstance(a.get("time", ""), str):
+            problems.append(f"{what} has time {a.get('time')!r}. Put the time in quotes, like \"9:00 AM\".")
+        if not str(a.get("text") or "").strip():
+            problems.append(f"{what} has no text, so the site leaves it out")
+        if "email" in a and not isinstance(a["email"], bool):
+            problems.append(f"{what} has email {a['email']!r}. Use true or false.")
+    seen = {}
+    for n, a in enumerate(items, 1):
+        if isinstance(a, dict):
+            key = (str(a.get("date")), str(a.get("time") or "").strip())
+            if key in seen:
+                problems.append(f"{where}: announcements {seen[key]} and {n} have the same date and time. Give one a "
+                                "different time, because the emailer tells announcements apart by date and time.")
+            seen.setdefault(key, n)
     return problems
 
 

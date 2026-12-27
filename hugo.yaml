@@ -9,6 +9,17 @@ params:
   term: wi27          # The term to show. The site reads its data from data/<term>/.
   now: ""             # Tests set HUGO_PARAMS_NOW=2027-01-20 to build the site as if it were that day.
 
+# The home page also writes announcements.json, which the announcement emailer reads
+# (scripts/announcements-email.gs).
+outputFormats:
+  announcements:
+    mediaType: application/json
+    baseName: announcements
+    isPlainText: true
+    notAlternative: true
+outputs:
+  home: [html, announcements]
+
 markup:
   goldmark:
     parser:

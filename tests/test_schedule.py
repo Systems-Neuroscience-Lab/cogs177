@@ -5,6 +5,7 @@ in one list with required before recommended and a PDF button on each, or a "Rea
 A link that isn't posted yet is a grey chip with no href. Exam days show only what is posted.
 """
 
+import datetime
 from urllib.parse import unquote, urljoin
 
 import pytest
@@ -91,6 +92,12 @@ def test_demo_and_notebook_links(static_page, site, term):
         if w.get("notebook"):
             assert f"{site.url}student-lab/#nb-{w['notebook']}" in hrefs["notebook"], f"week {w['week']}: {hrefs}"
             checked += 1
+            due = section.locator("[data-notebook-due]")
+            if w.get("notebook_due"):
+                day = datetime.date.fromisoformat(str(w["notebook_due"]))
+                expect(due).to_have_text(f"Due {day:%a %b} {day.day} at 11:59 PM.")
+            else:
+                expect(due).to_have_count(0)
         for d in w["days"]:
             if d.get("demo"):
                 assert f"{site.url}demos/{d['demo']}/" in hrefs["demo"], f"week {w['week']}: {hrefs}"

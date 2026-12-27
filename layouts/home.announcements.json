@@ -1,0 +1,30 @@
+{{- /* announcements.json: every announcement in data/<term>/announcements.yaml, for the emailer in
+       scripts/announcements-email.gs. id is the date and time, so fixing a typo in the text doesn't send it again.
+       email is false for announcements marked `email: false`. Links in html are made absolute so they work in email. */ -}}
+{{- $term := partial "term.html" . -}}
+{{- $items := slice -}}
+{{- range $term.announcements | default slice -}}
+  {{- $text := trim (string (.text | default "")) " \n" -}}
+  {{- if $text -}}
+    {{- $date := time.AsTime .date -}}
+    {{- $time := trim (string (.time | default "")) " " -}}
+    {{- $week := 0 -}}
+    {{- range $term.calendar -}}
+      {{- $start := time.AsTime .release -}}
+      {{- if and (ge $date.Unix $start.Unix) (lt $date.Unix ($start.AddDate 0 0 7).Unix) }}{{ $week = .week }}{{ end -}}
+    {{- end -}}
+    {{- $html := string ($text | markdownify) -}}
+    {{- $html = replaceRE `href="([^"#:]+)"` (printf `href="%s$1"` site.Home.Permalink) $html -}}
+    {{- $items = $items | append (dict
+      "id" (trim (printf "%s %s" ($date.Format "2006-01-02") $time) " ")
+      "date" ($date.Format "2006-01-02")
+      "time" $time
+      "when" (printf "%s%s" ($date.Format "Mon Jan 2") (cond (ne $time "") (printf " at %s" $time) ""))
+      "week" $week
+      "text" (plainify $html | htmlUnescape)
+      "html" $html
+      "url" (printf "%s#week-%d" site.Home.Permalink $week)
+      "email" (ne .email false)) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "course" (printf "%s, %s" $term.course.code $term.course.quarter) "site" site.Home.Permalink "announcements" $items | jsonify (dict "indent" "  ") -}}

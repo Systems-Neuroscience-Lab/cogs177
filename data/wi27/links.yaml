@@ -97,9 +97,7 @@ days:
         title: "A common reference frame for movement plans in the posterior parietal cortex"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn873"
-        concepts:
-          - "eye-centered coding of reach and eye-movement plans"
-          - "gain fields as a way to change coordinates"
+        read: []
 
   # Week 2: Object-based mapping
   "2027-01-14":
@@ -143,9 +141,7 @@ days:
         title: "Is There Really an Evolved Capacity for Number?"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2017.03.005"
-        concepts:
-          - "quantical vs. numerical cognition"
-          - "exact number as a cultural invention"
+        read: []
 
   # Week 3: Motor cortex
   "2027-01-21":
@@ -193,9 +189,7 @@ days:
         title: "Path integration and the neural basis of the 'cognitive map'"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn1932"
-        concepts:
-          - "continuous attractor networks"
-          - "grid cells as a path integrator"
+        read: []
 
   # Week 4: Head direction cells
   "2027-01-28":
@@ -247,9 +241,7 @@ days:
         title: "A manifold of spatial maps in the brain"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2010.09.004"
-        concepts:
-          - "many interacting spatial maps"
-          - "maps breaking into fragments in compartmentalized environments"
+        read: []
 
   # Week 6: Route-centered space
   "2027-02-11":
@@ -302,9 +294,7 @@ days:
         title: "Entorhinal-CA3 Dual-Input Control of Spike Timing in the Hippocampus by Theta-Gamma Coupling"
         journal: "Neuron"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373668/pdf/nihms851712.pdf"
-        concepts:
-          - "separate gamma inputs from entorhinal cortex and CA3"
-          - "the two inputs arriving at different theta phases"
+        read: []
 
   # Week 7: Models of phase precession
   "2027-02-18":
@@ -355,9 +345,7 @@ days:
         title: "Cortico-striatal representation of time in animals and humans"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
-        concepts:
-          - "the striatal beat-frequency model"
-          - "cortico-striatal circuits and dopamine in interval timing"
+        read: []
 
   # Week 8: Sequences
   "2027-02-25":
@@ -405,9 +393,7 @@ days:
         title: "Interval time coding by neurons in the presupplementary and supplementary motor areas"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/nn.2272"
-        concepts:
-          - "interval-selective neurons in pre-SMA and SMA"
-          - "delay activity scaled to the target duration"
+        read: []
       # This was on the week 8 interval timing day. It fits prefrontal timing better.
       - type: experimental
         name: "Genovesio et al. 2006"

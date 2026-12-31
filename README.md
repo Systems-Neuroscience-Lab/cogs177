@@ -9,7 +9,7 @@ This is the course website for UCSD COGS 177. It's built with [Hugo](https://goh
 
 - **Home page.** The whole course, week by week, with a "Jump to this week" button.
 - **Demos.** One page for each demo used in class. Each has presets, a run sheet and a presenter mode.
-- **Student Lab.** Two extra credit notebooks that run in the browser with JupyterLite. Students don't install anything or write code.
+- **Student Lab.** One extra credit notebook that runs in the browser with JupyterLite. Students don't install anything or write code.
 
 The original plan and the reasons behind it are in [planning/PLAN.md](planning/PLAN.md).
 

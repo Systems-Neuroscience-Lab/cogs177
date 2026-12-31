@@ -27,7 +27,7 @@ from playwright.sync_api import sync_playwright
 NOW = "2027-01-20"          # "Today" for the test build, in week 3. Podcast links exist up to this day.
 JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # A ?today= date and the week it should jump to.
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
-NOTEBOOKS = ["extra-credit-notebook-1", "extra-credit-notebook-2"]   # The JupyterLite test runs each one.
+NOTEBOOKS = ["extra-credit-notebook-1"]   # The JupyterLite test runs each one.
 NOTEBOOK = NOTEBOOKS[0]     # the notebook the Student Lab tests use
 # -------------------------------------------------------------------------------------------------
 

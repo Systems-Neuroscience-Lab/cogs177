@@ -51,4 +51,4 @@ found cells that fire only when the rat is in one part of its box. They called t
 - **New room** moves every field to a new spot. Real place cells do this too: it's called
   **remapping**, and it lets the hippocampus keep a separate map for each place you know.
 
-The cells follow the same model as RatInABox, the Python package the Student Lab notebooks use.
+The cells follow the same model as RatInABox, the Python package the Student Lab notebook uses.

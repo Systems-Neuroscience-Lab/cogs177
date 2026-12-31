@@ -79,13 +79,13 @@ days:
         journal: "Nature"
         url: "https://doi.org/10.1038/375232a0"
         read: The whole paper. Figure 2 shows a gain field. Turning the head changes how strongly the cell fires, but not where its receptive field is.
+    recommended:
       - type: review
         name: "Cohen & Andersen 2002"
         title: "A common reference frame for movement plans in the posterior parietal cortex"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn873"
         read: []
-    recommended: []
 
   # Week 2: Object-based mapping
   "2027-01-14":
@@ -123,6 +123,7 @@ days:
         journal: "Science"
         url: "https://doi.org/10.1126/science.1130308"
         read: The whole paper. Figure 4 shows a neuron that holds the number 3 in memory, whether the dots came one at a time or all at once.
+    recommended:
       - type: review
         name: "Núñez 2017"
         title: "Is There Really an Evolved Capacity for Number?"
@@ -133,7 +134,6 @@ days:
           - "*Overinterpretation of Animal Data*, and Box 2"
           - "*Towards an Alternative Proposal*, and Figure 2"
           - "*Concluding Remarks and Future Perspectives*"
-    recommended: []
 
   # Week 3: Motor cortex
   "2027-01-21":
@@ -171,6 +171,7 @@ days:
         journal: "Science"
         url: "https://doi.org/10.1126/science.8351520"
         read: The whole paper. Figure 3 shows that the more place cells they used, the better they could tell where the rat was.
+    recommended:
       - type: review
         name: "McNaughton et al. 2006"
         title: "Path integration and the neural basis of the 'cognitive map'"
@@ -180,7 +181,6 @@ days:
           - "Abstract"
           - "The introduction and Box 1"
           - "*Neural network models for path integration*, with Figures 1 and 2"
-    recommended: []
 
   # Week 4: Head direction cells
   "2027-01-28":
@@ -225,6 +225,7 @@ days:
         journal: "Nature"
         url: "https://doi.org/10.1038/nature03721"
         read: The whole paper. Figure 2 shows that neighboring grid cells have the same spacing, and that the spacing grows from the top of the entorhinal cortex to the bottom.
+    recommended:
       - type: review
         name: "Derdikman & Moser 2010"
         title: "A manifold of spatial maps in the brain"
@@ -235,7 +236,6 @@ days:
           - "*The manifold of entorhinal and hippocampal maps*, with Figure 2"
           - "*Dynamic maps*: the first paragraph"
           - "*Concluding remarks*"
-    recommended: []
 
   # Week 6: Route-centered space
   "2027-02-11":
@@ -281,6 +281,7 @@ days:
           - "Abstract"
           - "Results: *Phase correlate of the place cells*, and Figures 5, 6 and 7"
           - "Discussion: *Mechanism underlying the phase shift*, and Figure 10"
+    recommended:
       - type: review
         name: "Fernández-Ruiz et al. 2017"
         title: "Entorhinal-CA3 Dual-Input Control of Spike Timing in the Hippocampus by Theta-Gamma Coupling"
@@ -291,7 +292,6 @@ days:
           - "Introduction: the last paragraph, and Figure 1"
           - "Results: *Phase segregation of driving inputs determines theta phase-precession*, and Figure 2"
           - "Discussion: the first paragraph"
-    recommended: []
 
   # Week 7: Models of phase precession
   "2027-02-18":
@@ -329,6 +329,8 @@ days:
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910842/pdf/nihms-206669.pdf"
         read: The whole paper. Figure 2 shows the key result. A single pulse sets off later activity in the slice, and when that activity comes depends on the interval the slice was trained with.
+    # Douglas's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Douglas.
+    recommended:
       # Not sure this is the Meck paper Douglas meant ("Meck - interval timing in corticostriatal circuits").
       # Coull, Cheng & Meck 2011, Neuropsychopharmacology, is the other candidate. Ask Douglas.
       - type: review
@@ -337,8 +339,6 @@ days:
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
         read: []
-    # Douglas's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Douglas.
-    recommended: []
 
   # Week 8: Sequences
   "2027-02-25":
@@ -385,13 +385,13 @@ days:
           - "Results: *Encoding S1 duration*, and Figure 2"
           - "Results: *Analysis of variance*, under *Encoding relative duration*, and Figure 4"
           - "Discussion: the first four paragraphs, and Figure 7"
+    recommended:
       - type: review
         name: "Mita et al. 2009"
         title: "Interval time coding by neurons in the presupplementary and supplementary motor areas"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/nn.2272"
         read: []
-    recommended:
       # This was on the week 8 interval timing day. It fits prefrontal timing better.
       - type: experimental
         name: "Genovesio et al. 2006"

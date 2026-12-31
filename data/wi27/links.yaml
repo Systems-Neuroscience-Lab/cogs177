@@ -242,6 +242,13 @@ days:
     slides: ""
     podcast: ""
     required:
+      - type: experimental
+        name: "Nitz 2006"
+        title: "Tracking Route Progression in the Posterior Parietal Cortex"
+        journal: "Neuron"
+        url: "https://www.cell.com/article/S0896627306001279/pdf"
+        read: []
+    recommended:
       - type: review
         name: "Olson 2003"
         title: "Brain representation of object-centered space in monkeys and humans"
@@ -252,13 +259,6 @@ days:
           - "*Object-Centered Spatial Selectivity in the SEF*, with Figures 1, 3 and 4"
           - "*Object-Centered Neglect*, *Possible Mechanisms of Object-Centered Neglect* and *Object-Aligned Neglect*, with Figures 6 and 7"
           - "Conclusion"
-    recommended:
-      - type: ""
-        name: "Nitz 2006"
-        title: "Tracking Route Progression in the Posterior Parietal Cortex"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627306001279/pdf"
-        read: []
       # Douglas's wi18 pick for this class. His slides show this paper's figures.
       - type: experimental
         name: "Freedman & Assad 2006"

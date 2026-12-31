@@ -60,4 +60,4 @@ John O'Keefe, who found place cells.
 
 The model simplifies: real grids are a little irregular, their fields differ in strength, and the
 nine offsets here are spread evenly, where real ones look scattered. RatInABox, the Python
-package the Student Lab notebooks use, builds its grid cells from the same three waves.
+package the Student Lab notebook uses, builds its grid cells from the same three waves.

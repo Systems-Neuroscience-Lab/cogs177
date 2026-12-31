@@ -28,7 +28,7 @@ course:
 #                     them Optional. They don't need read.
 # A paper only shows up once it has a title.
 #
-# The papers come from Doug's wi18 and su20 syllabi. The full list is in planning/readings/.
+# The papers come from Douglas's wi18 and su20 syllabi. The full list is in planning/readings/.
 days:
   # Week 1: Overview: space and time in the brain
   "2027-01-05":
@@ -139,7 +139,7 @@ days:
     slides: ""
     podcast: ""
     required:
-      # Doug made this required in su20.
+      # Douglas made this required in su20.
       - type: experimental
         name: "Valerio & Taube 2012"
         title: "Path integration: how the head direction signal maintains and corrects spatial orientation"
@@ -208,7 +208,7 @@ days:
         journal: "Neuron"
         url: "https://www.cell.com/article/S0896627306001279/pdf"
         read: []
-      # Doug's wi18 pick for this class. His slides show this paper's figures.
+      # Douglas's wi18 pick for this class. His slides show this paper's figures.
       - type: experimental
         name: "Freedman & Assad 2006"
         title: "Experience-dependent representation of visual categories in parietal cortex"
@@ -224,8 +224,8 @@ days:
     slides: ""
     podcast: ""
     required:
-      # Not sure this is the Crowe paper Doug meant ("Crowe, Averbeck, Chafee - object centered activity dynamics").
-      # Crowe, Averbeck & Chafee 2010, J Neurosci (PMC3020896), fits his label too. Ask Doug.
+      # Not sure this is the Crowe paper Douglas meant ("Crowe, Averbeck, Chafee - object centered activity dynamics").
+      # Crowe, Averbeck & Chafee 2010, J Neurosci (PMC3020896), fits his label too. Ask Douglas.
       - type: experimental
         name: "Crowe et al. 2008"
         title: "Neural Ensemble Decoding Reveals a Correlate of Viewer- to Object-Centered Spatial Transformation in Monkey Parietal Cortex"
@@ -329,15 +329,15 @@ days:
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910842/pdf/nihms-206669.pdf"
         read: The whole paper. Figure 2 shows the key result. A single pulse sets off later activity in the slice, and when that activity comes depends on the interval the slice was trained with.
-      # Not sure this is the Meck paper Doug meant ("Meck - interval timing in corticostriatal circuits").
-      # Coull, Cheng & Meck 2011, Neuropsychopharmacology, is the other candidate. Ask Doug.
+      # Not sure this is the Meck paper Douglas meant ("Meck - interval timing in corticostriatal circuits").
+      # Coull, Cheng & Meck 2011, Neuropsychopharmacology, is the other candidate. Ask Douglas.
       - type: review
         name: "Meck et al. 2008"
         title: "Cortico-striatal representation of time in animals and humans"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
         read: []
-    # Doug's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Doug.
+    # Douglas's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Douglas.
     recommended: []
 
   # Week 8: Sequences

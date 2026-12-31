@@ -4,7 +4,7 @@
 # In office_hours, `when` is the day and time and `where` is the room. Put Zoom links on Canvas,
 # never in this public repo. Leave any field as "" to hide it.
 
-- name: Dr. Doug Nitz               # TODO: confirm email, office hours and bio with Doug
+- name: Dr. Douglas Nitz               # TODO: confirm email, office hours and bio with Douglas
   role: Most Excellent Professor
   pronouns: ""
   email: dnitz@ucsd.edu

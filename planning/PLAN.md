@@ -11,7 +11,7 @@ Draft for review, 2026-12-16.
 ## 1. Goals
 
 - **A simple site:** one home page that is the whole course, week by week, with a "Jump to this week" button. It's for COGS 177 *Space and Time in the Brain*, Winter 2027, and rolls forward to 2028 and later.
-- **Demos for class:** about one a week. Doug or Kyle can walk through one live without preparing.
+- **Demos for class:** about one a week. Douglas or Kyle can walk through one live without preparing.
 - **A Student Lab:** a separate page of notebooks that non-technical students run in the browser. They change values, start over, type answers, and print to turn in.
 - **Simple to manage:** one folder or file per demo or notebook, and one file that says what goes in which week.
 - **Few dependencies:** plain tools and libraries, no frameworks.
@@ -46,7 +46,7 @@ Header: Syllabus · Student Lab · Canvas · Gradescope · Podcast (empty links 
 
 ```text
 COGS 177 · Space and Time in the Brain · Winter 2027
-Tue/Thu TIME · ROOM · Doug Nitz · Kyle Shannon (TA) · office hours
+Tue/Thu TIME · ROOM · Douglas Nitz · Kyle Shannon (TA) · office hours
 [ Jump to this week ↓ ]                         (announcement banner, if any)
 ──────────────────────────────────────────────────────────────────────────
 Week 1 · Jan 4–8
@@ -79,7 +79,7 @@ Student Lab ─► Open ─► run all cells ─► change a "Try these" value �
 
 The site's notebooks are read-only, so they never save and always reopen fresh. Only the student's own Save As copy keeps answers.
 
-**Doug or Kyle in class:** click the day's demo link, add `?present=1`, and follow the run sheet: press a preset, point something out, ask the class. R resets.
+**Douglas or Kyle in class:** click the day's demo link, add `?present=1`, and follow the run sheet: press a preset, point something out, ask the class. R resets.
 
 **Publishing and weekly release**
 
@@ -261,7 +261,7 @@ Extras if there's time: "Number neurons" (week 6) and "Decode the rat" (capstone
 - Instruction runs Mon Jan 4 to Fri Mar 12.
 - MLK Day and Presidents' Day are Mondays, so no class is lost.
 - Both exams are in class; nothing happens in finals week.
-- Topics are the 2018 syllabus's 16, in order. Doug can swap topics, such as the 2020 ones (ripples, warped space).
+- Topics are the 2018 syllabus's 16, in order. Douglas can swap topics, such as the 2020 ones (ripples, warped space).
 
 | Wk | Opens (Sun) | Tue | Thu |
 |---|---|---|---|
@@ -280,7 +280,7 @@ Extras if there's time: "Number neurons" (week 6) and "Decode the rat" (capstone
 
 | Item | Default |
 |---|---|
-| Staff | Doug Nitz (instructor, to confirm) and Kyle Shannon (TA). Names only; emails TODO |
+| Staff | Douglas Nitz (instructor, to confirm) and Kyle Shannon (TA). Names only; emails TODO |
 | Meeting | Tue/Thu; time and room TODO |
 | Grading text | Midterm 50%, final 50% (from 2018, to confirm); Student Lab as extra credit, points TBD |
 | Links | Empty, so hidden, except Podcast |

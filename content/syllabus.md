@@ -11,7 +11,7 @@ Spatial and temporal relationships in the environment, and in how we interact wi
 
 ## Getting Help
 
-Have a question? Email Kyle ([kshannon@ucsd.edu](mailto:kshannon@ucsd.edu)) and/or Doug ([dnitz@ucsd.edu](mailto:dnitz@ucsd.edu)) with **COGS 177** in the subject line so we don't miss it. Without it in the subject line, we can't promise to see your email in a timely manner. You're also greatly encouraged to come to [office hours]({{< relref "/staff" >}}) with any question, concern, or topic. We love chatting with students!
+Have a question? Email Kyle ([kshannon@ucsd.edu](mailto:kshannon@ucsd.edu)) and/or Douglas ([dnitz@ucsd.edu](mailto:dnitz@ucsd.edu)) with **COGS 177** in the subject line so we don't miss it. Without it in the subject line, we can't promise to see your email in a timely manner. You're also greatly encouraged to come to [office hours]({{< relref "/staff" >}}) with any question, concern, or topic. We love chatting with students!
 
 ## Grading & Attendance
 

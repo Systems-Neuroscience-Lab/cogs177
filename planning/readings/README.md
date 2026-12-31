@@ -1,6 +1,6 @@
 # Readings working files
 
-Built 2026-12-15 from Doug Nitz's wi18 and su20 COGS 177 syllabi.
+Built 2026-12-15 from Douglas Nitz's wi18 and su20 COGS 177 syllabi.
 
 ## Files
 

@@ -70,9 +70,9 @@ Screenshots are in `notes/screenshots/` (gitignored, not committed).
 
 ## For Kyle to fill in
 
-- `data/wi27/course.yaml`: meeting time, room, office hours, staff emails; confirm Doug as instructor.
+- `data/wi27/course.yaml`: meeting time, room, office hours, staff emails; confirm Douglas as instructor.
 - `data/wi27/links.yaml`: Canvas, Gradescope, Piazza, Podcast. Add slides, podcast and readings links as they're posted.
-- `content/syllabus.md`: grading and policies, once confirmed with Doug.
+- `content/syllabus.md`: grading and policies, once confirmed with Douglas.
 
 ## To publish
 

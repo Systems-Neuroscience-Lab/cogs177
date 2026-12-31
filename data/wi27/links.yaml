@@ -87,8 +87,56 @@ days:
         read: []
     recommended: []
 
-  # Week 2: Motor cortex: tuning and population vectors
+  # Week 2: Object-based mapping
   "2027-01-14":
+    slides: ""
+    podcast: ""
+    required:
+      # Not sure this is the Crowe paper Douglas meant ("Crowe, Averbeck, Chafee - object centered activity dynamics").
+      # Crowe, Averbeck & Chafee 2010, J Neurosci (PMC3020896), fits his label too. Ask Douglas.
+      - type: experimental
+        name: "Crowe et al. 2008"
+        title: "Neural Ensemble Decoding Reveals a Correlate of Viewer- to Object-Centered Spatial Transformation in Monkey Parietal Cortex"
+        journal: "Journal of Neuroscience"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844802/pdf/zns5218.pdf"
+        read:
+          - "Abstract and Introduction"
+          - "Materials and Methods: *Object construction task*, and Figure 1"
+          - "Results: the opening paragraphs and *Temporal order of spatial representation*, with Figures 3 and 4"
+          - "Discussion: the first paragraph"
+    recommended:
+      - type: review
+        name: "Johnson & Redish 2007"
+        title: "Neural Ensembles in CA3 Transiently Encode Paths Forward of the Animal at a Decision Point"
+        journal: "Journal of Neuroscience"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673267/pdf/zns12176.pdf"
+        read: []
+
+  # Week 3: Numerosity
+  "2027-01-19":
+    slides: ""
+    podcast: ""
+    required:
+      - type: experimental
+        name: "Nieder et al. 2006"
+        title: "Temporal and Spatial Enumeration Processes in the Primate Parietal Cortex"
+        journal: "Science"
+        url: "https://doi.org/10.1126/science.1130308"
+        read: The whole paper. Figure 4 shows a neuron that holds the number 3 in memory, whether the dots came one at a time or all at once.
+      - type: review
+        name: "Núñez 2017"
+        title: "Is There Really an Evolved Capacity for Number?"
+        journal: "Trends in Cognitive Sciences"
+        url: "https://doi.org/10.1016/j.tics.2017.03.005"
+        read:
+          - "Abstract"
+          - "*Overinterpretation of Animal Data*, and Box 2"
+          - "*Towards an Alternative Proposal*, and Figure 2"
+          - "*Concluding Remarks and Future Perspectives*"
+    recommended: []
+
+  # Week 3: Motor cortex
+  "2027-01-21":
     slides: ""
     podcast: ""
     required:
@@ -112,8 +160,8 @@ days:
         url: "https://www.physiology.org/doi/pdf/10.1152/jn.00795.2016"
         read: []
 
-  # Week 3: Place cells
-  "2027-01-19":
+  # Week 4: Place cells
+  "2027-01-26":
     slides: ""
     podcast: ""
     required:
@@ -134,8 +182,8 @@ days:
           - "*Neural network models for path integration*, with Figures 1 and 2"
     recommended: []
 
-  # Week 3: Head direction cells
-  "2027-01-21":
+  # Week 4: Head direction cells
+  "2027-01-28":
     slides: ""
     podcast: ""
     required:
@@ -163,8 +211,11 @@ days:
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4376557/pdf/nihms662316.pdf"
         read: []
 
-  # Week 4: Grid cells
-  "2027-01-26":
+  "2027-02-02": { slides: "", podcast: "" }     # Week 5: Midterm review
+  "2027-02-04": { slides: "", podcast: "" }     # Week 5: Midterm
+
+  # Week 6: Grid cells
+  "2027-02-09":
     slides: ""
     podcast: ""
     required:
@@ -186,8 +237,8 @@ days:
           - "*Concluding remarks*"
     recommended: []
 
-  # Week 4: Object-centered space
-  "2027-01-28":
+  # Week 6: Route-centered space
+  "2027-02-11":
     slides: ""
     podcast: ""
     required:
@@ -215,57 +266,6 @@ days:
         journal: "Nature"
         url: "https://doi.org/10.1038/nature05078"
         read: []
-
-  "2027-02-02": { slides: "", podcast: "" }     # Week 5: Midterm review
-  "2027-02-04": { slides: "", podcast: "" }     # Week 5: Midterm
-
-  # Week 6: Object-based mapping
-  "2027-02-09":
-    slides: ""
-    podcast: ""
-    required:
-      # Not sure this is the Crowe paper Douglas meant ("Crowe, Averbeck, Chafee - object centered activity dynamics").
-      # Crowe, Averbeck & Chafee 2010, J Neurosci (PMC3020896), fits his label too. Ask Douglas.
-      - type: experimental
-        name: "Crowe et al. 2008"
-        title: "Neural Ensemble Decoding Reveals a Correlate of Viewer- to Object-Centered Spatial Transformation in Monkey Parietal Cortex"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844802/pdf/zns5218.pdf"
-        read:
-          - "Abstract and Introduction"
-          - "Materials and Methods: *Object construction task*, and Figure 1"
-          - "Results: the opening paragraphs and *Temporal order of spatial representation*, with Figures 3 and 4"
-          - "Discussion: the first paragraph"
-    recommended:
-      - type: review
-        name: "Johnson & Redish 2007"
-        title: "Neural Ensembles in CA3 Transiently Encode Paths Forward of the Animal at a Decision Point"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673267/pdf/zns12176.pdf"
-        read: []
-
-  # Week 6: Numerosity
-  "2027-02-11":
-    slides: ""
-    podcast: ""
-    required:
-      - type: experimental
-        name: "Nieder et al. 2006"
-        title: "Temporal and Spatial Enumeration Processes in the Primate Parietal Cortex"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.1130308"
-        read: The whole paper. Figure 4 shows a neuron that holds the number 3 in memory, whether the dots came one at a time or all at once.
-      - type: review
-        name: "Núñez 2017"
-        title: "Is There Really an Evolved Capacity for Number?"
-        journal: "Trends in Cognitive Sciences"
-        url: "https://doi.org/10.1016/j.tics.2017.03.005"
-        read:
-          - "Abstract"
-          - "*Overinterpretation of Animal Data*, and Box 2"
-          - "*Towards an Alternative Proposal*, and Figure 2"
-          - "*Concluding Remarks and Future Perspectives*"
-    recommended: []
 
   # Week 7: Phase precession and theta waves
   "2027-02-16":

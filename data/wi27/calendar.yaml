@@ -74,10 +74,6 @@
 
 - week: 10
   release: "2027-03-07"
-  # There is one notebook this term, in week 9. To bring this one back, uncomment these lines.
-  # notebook: extra-credit-notebook-2
-  # notebook_wip: true
-  # notebook_due: "2027-03-09"   # the Tuesday before the final
   days:
     - { date: "2027-03-09", type: review, title: "Final review" }
     - { date: "2027-03-11", type: exam, title: "Final (weeks 6–9)" }

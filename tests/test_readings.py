@@ -2,8 +2,8 @@
 that starts closed. Each has a tag, a PDF button and what to read in it.
 
 Builds a copy of the site where week 1's first class day has four required papers and one recommended paper.
-One required paper is posted and has three parts to read, one isn't posted yet and is read whole, one has no
-title, and one has nothing to read yet. The second class day has no papers. Then checks how week 1 renders.
+One required paper is posted and has two concepts and three parts to read, one isn't posted yet and is read whole, one has no
+title, and one has one concept and nothing to read yet. The second class day has no papers. Then checks how week 1 renders.
 """
 
 import re
@@ -15,13 +15,14 @@ from playwright.sync_api import expect
 from conftest import NOW, build_copy, copy_site
 
 POSTED = {"type": "review", "name": "Ada 2000", "title": "A posted paper", "journal": "Journal A",
-          "url": "https://example.test/a.pdf", "read": ["**Abstract**", "Pages 3–6", "Figures 3, 5a–d"]}
+          "url": "https://example.test/a.pdf", "concepts": ["**gain** fields", "reference frames"],
+          "read": ["**Abstract**", "Pages 3–6", "Figures 3, 5a–d"]}
 UNPOSTED = {"type": "experimental", "name": "Bea et al. 2001", "title": "A paper not posted yet", "journal": "Journal B",
             "url": "", "read": "The whole paper"}
 UNTITLED = {"type": "review", "name": "", "title": "", "journal": "", "url": "https://example.test/untitled.pdf",
             "read": ["Abstract"]}
 NOTHING_YET = {"type": "review", "name": "Cy 2002", "title": "Nothing to read in it yet", "journal": "Journal C",
-               "url": "https://example.test/c.pdf", "read": []}
+               "url": "https://example.test/c.pdf", "concepts": ["phase precession"], "read": []}
 RECOMMENDED = {"type": "", "name": "Di 2003", "title": "A recommended paper", "journal": "Journal D",
                "url": "https://example.test/d.pdf", "read": ["Whole paper"]}
 
@@ -114,6 +115,15 @@ def test_what_to_read_is_one_line_or_a_list_of_parts(week):
     expect(unposted.locator("[data-read] li")).to_have_count(0)
     expect(nothing_yet.locator("[data-read]")).to_have_count(0)
     expect(recommended.locator("[data-read] li")).to_have_text(["Whole paper"])
+
+
+def test_concepts_are_one_sentence(week):
+    _, first, _ = week
+    posted, unposted, nothing_yet = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(3))
+    expect(posted.locator("[data-concepts]")).to_have_text("Understand the following concepts: gain fields and reference frames.")
+    expect(posted.locator("[data-concepts] strong")).to_have_text("gain")
+    expect(nothing_yet.locator("[data-concepts]")).to_have_text("Understand this concept: phase precession.")
+    expect(unposted.locator("[data-concepts]")).to_have_count(0)
 
 
 def test_a_day_without_papers_has_a_readings_chip_and_no_list(week):

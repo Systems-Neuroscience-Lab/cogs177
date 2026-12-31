@@ -18,14 +18,20 @@ course:
 #                       name      a short citation, like "Karnath et al. 1993"
 #                       title, journal   journal and type are for our records. The site doesn't show them.
 #                       url       the PDF, or the article's page until there is one. "" hides the button.
+#                       concepts  the one or two ideas to take from the paper. The site shows them as
+#                                 "Understand the following concepts: X and Y."
+#                                   concepts:
+#                                     - theta phase precession
+#                                     - phase as a code for position
 #                       read      what to read. One line for the whole paper, or a list of parts:
 #                                   read: The whole paper
 #                                   read:
 #                                     - Summary
 #                                     - Figures 1 and 2
-#                                 Leave it [] until it's decided. **Bold**, *italics* and links work.
-#   recommended       extra papers for students who want to go further, set up the same way. The site marks
-#                     them Optional. They don't need read.
+#                                 Leave it [] until it's decided, or leave it out when concepts says enough.
+#                                 **Bold**, *italics* and links work in concepts and read.
+#   recommended       extra papers for students who want to go further, set up the same way. The site puts
+#                     them in an Optional readings dropdown. They don't need concepts or read.
 # A paper only shows up once it has a title.
 #
 # The papers come from Douglas's wi18 and su20 syllabi. The full list is in planning/readings/.
@@ -53,13 +59,17 @@ days:
         title: "Parietal neglect and visual awareness"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/217"
-        read: The whole paper.
+        concepts:
+          - "neglect as an attention deficit, not a sensory one"
+          - "unaware processing of neglected stimuli"
       - type: review
         name: "Pouget & Driver 2000"
         title: "Relating unilateral neglect to the neural coding of space"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
-        read: The whole paper. It explains neglect by how neurons in parietal cortex code space.
+        concepts:
+          - "the gain-field (basis-function) model of neglect"
+          - "neglect in several reference frames at once"
     recommended:
       - type: experimental
         name: "Karnath et al. 1993"
@@ -78,14 +88,18 @@ days:
         title: "Head position signals used by parietal neurons to encode locations of visual stimuli"
         journal: "Nature"
         url: "https://doi.org/10.1038/375232a0"
-        read: The whole paper. Figure 2 shows a gain field. Turning the head changes how strongly the cell fires, but not where its receptive field is.
+        concepts:
+          - "head-position gain fields"
+          - "combining eye and head signals to code locations relative to the body"
     recommended:
       - type: review
         name: "Cohen & Andersen 2002"
         title: "A common reference frame for movement plans in the posterior parietal cortex"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn873"
-        read: []
+        concepts:
+          - "eye-centered coding of reach and eye-movement plans"
+          - "gain fields as a way to change coordinates"
 
   # Week 2: Object-based mapping
   "2027-01-14":
@@ -99,11 +113,9 @@ days:
         title: "Neural Ensemble Decoding Reveals a Correlate of Viewer- to Object-Centered Spatial Transformation in Monkey Parietal Cortex"
         journal: "Journal of Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844802/pdf/zns5218.pdf"
-        read:
-          - "Abstract and Introduction"
-          - "Materials and Methods: *Object construction task*, and Figure 1"
-          - "Results: the opening paragraphs and *Temporal order of spatial representation*, with Figures 3 and 4"
-          - "Discussion: the first paragraph"
+        concepts:
+          - "object-centered spatial representation"
+          - "the shift from viewer-centered to object-centered coding within a trial"
     recommended:
       - type: review
         name: "Johnson & Redish 2007"
@@ -122,18 +134,18 @@ days:
         title: "Temporal and Spatial Enumeration Processes in the Primate Parietal Cortex"
         journal: "Science"
         url: "https://doi.org/10.1126/science.1130308"
-        read: The whole paper. Figure 4 shows a neuron that holds the number 3 in memory, whether the dots came one at a time or all at once.
+        concepts:
+          - "counting items shown one at a time vs. all at once"
+          - "an abstract code for number in parietal cortex"
     recommended:
       - type: review
         name: "Núñez 2017"
         title: "Is There Really an Evolved Capacity for Number?"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2017.03.005"
-        read:
-          - "Abstract"
-          - "*Overinterpretation of Animal Data*, and Box 2"
-          - "*Towards an Alternative Proposal*, and Figure 2"
-          - "*Concluding Remarks and Future Perspectives*"
+        concepts:
+          - "quantical vs. numerical cognition"
+          - "exact number as a cultural invention"
 
   # Week 3: Motor cortex
   "2027-01-21":
@@ -145,7 +157,9 @@ days:
         title: "Differential Representation of Perception and Action in the Frontal Cortex"
         journal: "Science"
         url: "https://doi.org/10.1126/science.1087788"
-        read: The whole paper. Figures 3 and 4 use population vectors, like the class demo. Motor cortex follows the path the hand took, and premotor cortex follows the path the monkey saw.
+        concepts:
+          - "premotor cortex follows the path the monkey saw"
+          - "motor cortex follows the path the hand took"
     recommended:
       - type: experimental
         name: "Velliste et al. 2008"
@@ -170,17 +184,18 @@ days:
         title: "Dynamics of the Hippocampal Ensemble Code for Space"
         journal: "Science"
         url: "https://doi.org/10.1126/science.8351520"
-        read: The whole paper. Figure 3 shows that the more place cells they used, the better they could tell where the rat was.
+        concepts:
+          - "decoding the rat's position from many place cells"
+          - "place fields forming quickly in a new space"
     recommended:
       - type: review
         name: "McNaughton et al. 2006"
         title: "Path integration and the neural basis of the 'cognitive map'"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn1932"
-        read:
-          - "Abstract"
-          - "The introduction and Box 1"
-          - "*Neural network models for path integration*, with Figures 1 and 2"
+        concepts:
+          - "continuous attractor networks"
+          - "grid cells as a path integrator"
 
   # Week 4: Head direction cells
   "2027-01-28":
@@ -193,10 +208,9 @@ days:
         title: "Path integration: how the head direction signal maintains and corrects spatial orientation"
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458173/pdf/nihms-400950.pdf"
-        read:
-          - "Abstract and introduction"
-          - "Results: from the start through *Is the cell's PFD reset after each foraging trip?*, with Figures 1, 2 and 3"
-          - "Discussion: the first paragraph"
+        concepts:
+          - "head direction drift during path integration"
+          - "correcting vs. resetting the head direction signal"
     recommended:
       - type: review
         name: "Taube 2007"
@@ -224,18 +238,18 @@ days:
         title: "Microstructure of a spatial map in the entorhinal cortex"
         journal: "Nature"
         url: "https://doi.org/10.1038/nature03721"
-        read: The whole paper. Figure 2 shows that neighboring grid cells have the same spacing, and that the spacing grows from the top of the entorhinal cortex to the bottom.
+        concepts:
+          - "grid cells' hexagonal firing fields"
+          - "grid spacing growing from dorsal to ventral entorhinal cortex"
     recommended:
       - type: review
         name: "Derdikman & Moser 2010"
         title: "A manifold of spatial maps in the brain"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2010.09.004"
-        read:
-          - "*Spatial maps in the brain* through *Relation between entorhinal and hippocampal maps*, with Figure 1 and Box 3"
-          - "*The manifold of entorhinal and hippocampal maps*, with Figure 2"
-          - "*Dynamic maps*: the first paragraph"
-          - "*Concluding remarks*"
+        concepts:
+          - "many interacting spatial maps"
+          - "maps breaking into fragments in compartmentalized environments"
 
   # Week 6: Route-centered space
   "2027-02-11":
@@ -247,7 +261,9 @@ days:
         title: "Tracking Route Progression in the Posterior Parietal Cortex"
         journal: "Neuron"
         url: "https://www.cell.com/article/S0896627306001279/pdf"
-        read: []
+        concepts:
+          - "route-centered spatial coding"
+          - "parietal neurons tracking progress through a route"
     recommended:
       - type: review
         name: "Olson 2003"
@@ -277,21 +293,18 @@ days:
         title: "Phase relationship between hippocampal place units and the EEG theta rhythm"
         journal: "Hippocampus"
         url: "https://doi.org/10.1002/hipo.450030307"
-        read:
-          - "Abstract"
-          - "Results: *Phase correlate of the place cells*, and Figures 5, 6 and 7"
-          - "Discussion: *Mechanism underlying the phase shift*, and Figure 10"
+        concepts:
+          - "theta phase precession"
+          - "theta phase as a code for position within a place field"
     recommended:
       - type: review
         name: "Fernández-Ruiz et al. 2017"
         title: "Entorhinal-CA3 Dual-Input Control of Spike Timing in the Hippocampus by Theta-Gamma Coupling"
         journal: "Neuron"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373668/pdf/nihms851712.pdf"
-        read:
-          - "Summary"
-          - "Introduction: the last paragraph, and Figure 1"
-          - "Results: *Phase segregation of driving inputs determines theta phase-precession*, and Figure 2"
-          - "Discussion: the first paragraph"
+        concepts:
+          - "separate gamma inputs from entorhinal cortex and CA3"
+          - "the two inputs arriving at different theta phases"
 
   # Week 7: Models of phase precession
   "2027-02-18":
@@ -303,7 +316,9 @@ days:
         title: "Network and intrinsic cellular mechanisms underlying theta phase precession of hippocampal neurons"
         journal: "Trends in Neurosciences"
         url: "https://doi.org/10.1016/j.tins.2007.05.002"
-        read: []
+        concepts:
+          - "the dual-oscillator interference model"
+          - "network vs. intrinsic mechanisms of phase precession"
     recommended:
       - type: experimental
         name: "Harvey et al. 2009"
@@ -328,7 +343,9 @@ days:
         title: "Neural dynamics of in vitro cortical networks reflects experienced temporal patterns"
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910842/pdf/nihms-206669.pdf"
-        read: The whole paper. Figure 2 shows the key result. A single pulse sets off later activity in the slice, and when that activity comes depends on the interval the slice was trained with.
+        concepts:
+          - "cortical networks learning a trained interval"
+          - "timing from network dynamics rather than a dedicated clock"
     # Douglas's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Douglas.
     recommended:
       # Not sure this is the Meck paper Douglas meant ("Meck - interval timing in corticostriatal circuits").
@@ -338,7 +355,9 @@ days:
         title: "Cortico-striatal representation of time in animals and humans"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
-        read: []
+        concepts:
+          - "the striatal beat-frequency model"
+          - "cortico-striatal circuits and dopamine in interval timing"
 
   # Week 8: Sequences
   "2027-02-25":
@@ -350,11 +369,9 @@ days:
         title: "Sequence learning and the role of the hippocampus in rodent navigation"
         journal: "Current Opinion in Neurobiology"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338858/pdf/nihms-346050_Revised.pdf"
-        read:
-          - "Abstract and Introduction"
-          - "*Evidence for encoding and expression of spatial sequences during active movement*, and Figure 1"
-          - "*Expression of entire navigational sequences during navigation tasks*"
-          - "Conclusions"
+        concepts:
+          - "theta sequences"
+          - "replay as sequence memory"
     recommended:
       - type: experimental
         name: "Pastalkova et al. 2008"
@@ -379,19 +396,18 @@ days:
         title: "Feature- and Order-Based Timing Representations in the Frontal Cortex"
         journal: "Neuron"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2803114/pdf/nihms131147.pdf"
-        read:
-          - "Summary"
-          - "Results: *Behavior*, and Figure 1"
-          - "Results: *Encoding S1 duration*, and Figure 2"
-          - "Results: *Analysis of variance*, under *Encoding relative duration*, and Figure 4"
-          - "Discussion: the first four paragraphs, and Figure 7"
+        concepts:
+          - "elapsed-time coding tied to which stimulus appeared"
+          - "order-based timing signals"
     recommended:
       - type: review
         name: "Mita et al. 2009"
         title: "Interval time coding by neurons in the presupplementary and supplementary motor areas"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/nn.2272"
-        read: []
+        concepts:
+          - "interval-selective neurons in pre-SMA and SMA"
+          - "delay activity scaled to the target duration"
       # This was on the week 8 interval timing day. It fits prefrontal timing better.
       - type: experimental
         name: "Genovesio et al. 2006"
@@ -416,7 +432,9 @@ days:
         title: "Optogenetic Stimulation of Frontal D1 Neurons Compensates for Impaired Temporal Control of Action in Dopamine-Depleted Mice"
         journal: "Current Biology"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5225083/pdf/nihms836097.pdf"
-        read: The whole paper. Figure 5 is the key result. In mice that have lost midbrain dopamine, driving frontal D1 neurons at 2 Hz improves their timing, but 20 Hz does not.
+        concepts:
+          - "frontal D1 neurons in interval timing"
+          - "optogenetic rescue of timing after dopamine loss"
     recommended: []
 
   "2027-03-09": { slides: "", podcast: "" }     # Week 10: Final review

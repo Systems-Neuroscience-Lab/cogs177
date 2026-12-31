@@ -151,7 +151,7 @@ def _announcements(items, calendar, where):
 
 
 DAY_KEYS = ("slides", "podcast", "required", "recommended")
-PAPER_KEYS = ("type", "name", "title", "journal", "url", "read")
+PAPER_KEYS = ("type", "name", "title", "journal", "url", "concepts", "read")
 PAPER_TYPES = ("review", "experimental")
 
 
@@ -159,7 +159,7 @@ def _readings(links, lnk):
     """Check that links.yaml's class days and papers use only the known keys and types.
 
     Every paper with anything filled in needs a title, because the site leaves out papers without one,
-    and read must be a list of lines. This catches typos the site would skip without a warning, like
+    concepts must be a list of short lines, and read one line or a list of lines. This catches typos the site would skip without a warning, like
     `- Pages: 2-6`, where the colon turns the bullet into a mapping.
     """
     problems = []
@@ -186,6 +186,11 @@ def _readings(links, lnk):
                     problems.append(f"{what} has no title, so the site leaves it out")
                 if paper.get("type") and str(paper["type"]).lower() not in PAPER_TYPES:
                     problems.append(f"{what} has type {paper['type']!r} (expected {' or '.join(PAPER_TYPES)})")
+                concepts = paper.get("concepts")
+                if concepts is not None and (not isinstance(concepts, list)
+                                             or any(not isinstance(c, str) for c in concepts)):
+                    problems.append(f"{what}: concepts should be a list of short lines "
+                                    "(put a line with a colon in quotes)")
                 read = paper.get("read")
                 if any(isinstance(line, (dict, list)) for line in (read if isinstance(read, list) else [read])):
                     problems.append(f"{what}: read should be one line or a list of parts "

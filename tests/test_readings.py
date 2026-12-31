@@ -1,5 +1,5 @@
-"""Each class day's papers from links.yaml. They show in one list, required first. Each has a tag, a PDF button
-and what to read in it.
+"""Each class day's papers from links.yaml. Required papers come first, and optional ones follow in a dropdown
+that starts closed. Each has a tag, a PDF button and what to read in it.
 
 Builds a copy of the site where week 1's first class day has four required papers and one recommended paper.
 One required paper is posted and has three parts to read, one isn't posted yet and is read whole, one has no
@@ -50,7 +50,7 @@ def week(tmp_path_factory, browser):
     page.close()
 
 
-def test_one_list_required_first_without_the_untitled_one(week):
+def test_required_first_without_the_untitled_one(week):
     _, first, _ = week
     papers = first.locator("[data-readings] [data-paper]")
     expect(papers).to_have_count(4)
@@ -61,6 +61,16 @@ def test_one_list_required_first_without_the_untitled_one(week):
         expect(papers.nth(n).locator("[data-tag]")).to_have_text(tag)
         expect(papers.nth(n).locator("[data-paper-title]")).to_have_text(paper["title"])
         expect(papers.nth(n)).to_contain_text(f'{paper["name"]} · {paper["title"]}')
+
+
+def test_optional_papers_are_in_a_closed_dropdown(week):
+    _, first, _ = week
+    dropdown = first.locator("[data-readings] details[data-optional]")
+    expect(dropdown).to_have_count(1)
+    expect(dropdown).not_to_have_attribute("open", "")
+    expect(dropdown.locator("summary")).to_have_text("Optional readings (1)")
+    expect(dropdown.locator("[data-paper]")).to_have_count(1)
+    expect(dropdown.locator('[data-paper][data-reading="required"]')).to_have_count(0)
 
 
 def test_journal_and_type_are_not_shown(week):

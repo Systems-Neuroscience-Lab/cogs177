@@ -1,13 +1,27 @@
-{{- /* The papers for one class day, required first and then optional. schedule/paper.html draws each one.
+{{- /* The papers for one class day: required ones in a list, then optional ones in a dropdown that starts
+       closed. schedule/paper.html draws each one.
        Input: dict "links" from day-links.html, and "due", the next class day, when required papers are due. */ -}}
-{{- $items := slice -}}
 {{- $due := .due -}}
-{{- range .links.required }}{{ $items = $items | append (dict "paper" . "required" true "due" $due) }}{{ end -}}
-{{- range .links.recommended }}{{ $items = $items | append (dict "paper" . "required" false) }}{{ end -}}
-{{- with $items }}
-<ul data-readings class="mt-3 space-y-3">
-  {{- range . }}
-  {{ partial "schedule/paper.html" . }}
+{{- $required := .links.required -}}
+{{- $optional := .links.recommended -}}
+{{- if or $required $optional }}
+<div data-readings class="mt-3 space-y-3">
+  {{- with $required }}
+  <ul class="space-y-3">
+    {{- range . }}
+    {{ partial "schedule/paper.html" (dict "paper" . "required" true "due" $due) }}
+    {{- end }}
+  </ul>
   {{- end }}
-</ul>
+  {{- with $optional }}
+  <details data-optional>
+    <summary class="cursor-pointer text-sm font-medium text-slate-600 hover:text-brand-700">Optional readings ({{ len . }})</summary>
+    <ul class="mt-3 space-y-3">
+      {{- range . }}
+      {{ partial "schedule/paper.html" (dict "paper" . "required" false) }}
+      {{- end }}
+    </ul>
+  </details>
+  {{- end }}
+</div>
 {{- end }}

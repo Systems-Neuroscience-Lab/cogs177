@@ -2,9 +2,9 @@
        Returns a dict with:
          slides, podcast        a URL, or "#" until it's posted
          required, recommended  the day's papers that have a title. Each is a dict of type, name, title,
-                                journal, url ("#" until posted), readLine and read. readLine is set when
-                                links.yaml gives read as one line, like "The whole paper". read is set when it
-                                gives a list of parts.
+                                journal, url ("#" until posted), concepts, readLine and read. concepts is the
+                                list of ideas to take from the paper. readLine is set when links.yaml gives read
+                                as one line, like "The whole paper". read is set when it gives a list of parts.
        The podcast is the day's own URL if links.yaml has one. If not, from the day of the class it's
        <course.podcast>/<n>, where n is the day's number in podcast-numbers.html. Exam days get none. */ -}}
 {{- $d := . -}}
@@ -25,6 +25,10 @@
   {{- $papers := slice -}}
   {{- range $p := index $day $key | default slice -}}
     {{- with trim (string ($p.title | default "")) " " -}}
+      {{- $concepts := slice -}}
+      {{- range $p.concepts | default slice -}}
+        {{- with trim (string (. | default "")) " " }}{{ $concepts = $concepts | append . }}{{ end -}}
+      {{- end -}}
       {{- $read := slice -}}
       {{- $readLine := "" -}}
       {{- if reflect.IsSlice $p.read -}}
@@ -40,6 +44,7 @@
         "title" .
         "journal" (string ($p.journal | default ""))
         "url" (partial "href.html" $p.url)
+        "concepts" $concepts
         "readLine" $readLine
         "read" $read) -}}
     {{- end -}}
